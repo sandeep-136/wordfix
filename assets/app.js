@@ -203,6 +203,10 @@ function renderMethod() {
 }
 
 document.querySelectorAll("#nav button").forEach((b) => b.onclick = () => setTab(b.dataset.tab));
+window.addEventListener("hashchange", () => {
+  const t = (location.hash || "").replace("#", "");
+  if (["check", "predict", "method"].includes(t) && t !== state.tab) setTab(t, false);
+});
 $("text").addEventListener("input", () => { clearTimeout(state.debounce); state.debounce = setTimeout(renderCheck, 250); });
 $("seed").addEventListener("input", () => { clearTimeout(state.debounce2); state.debounce2 = setTimeout(renderPredict, 200); });
 boot();
